@@ -201,6 +201,34 @@ function checkout() {
   alert("This is a practice checkout. No payment was made.");
 }
 </script>
+document.addEventListener("click", function(event) {
+    let element = event.target;
+  
 
+    while (element && element !== document.body) {
+        const productName = element.innerText || "";
+
+        if (productName.includes("Black Oversized T-Shirt")) {
+            fbq('track', 'ViewContent', {
+                content_name: 'Black Oversized T-Shirt',
+                content_type: 'product',
+                content_ids: ['black-tshirt']
+            });
+            return;
+        }
+
+        if (productName.includes("White Oversized T-Shirt")) {
+            fbq('track', 'ViewContent', {
+                content_name: 'White Oversized T-Shirt',
+                content_type: 'product',
+                content_ids: ['white-tshirt']
+            });
+            return;
+        }
+
+        element = element.parentElement;
+    }
+});
+</script>
 </body>
 </html>
