@@ -15,9 +15,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+
 fbq('init', '1468120835487453');
 fbq('track', 'PageView');
 </script>
+
 <noscript>
 <img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1468120835487453&ev=PageView&noscript=1"/>
@@ -77,6 +79,11 @@ header h1 {
   width: 100%;
   height: 240px;
   object-fit: cover;
+  cursor: pointer;
+}
+
+.product h3 {
+  cursor: pointer;
 }
 
 button {
@@ -124,10 +131,16 @@ footer {
 <section class="products">
 
 <div class="product">
-  <img src="https://placehold.co/400x400/222/fff?text=Black+T-Shirt"
-  alt="Black T-Shirt">
+  <img
+    src="https://placehold.co/400x400/222/fff?text=Black+T-Shirt"
+    alt="Black T-Shirt"
+    onclick="viewProduct('Black T-Shirt', 'black-tshirt', 450)"
+  >
 
-  <h3>Oversized Black T-Shirt</h3>
+  <h3 onclick="viewProduct('Black T-Shirt', 'black-tshirt', 450)">
+    Oversized Black T-Shirt
+  </h3>
+
   <p>450 EGP</p>
 
   <button onclick="addToCart('Black T-Shirt',450)">
@@ -136,10 +149,16 @@ footer {
 </div>
 
 <div class="product">
-  <img src="https://placehold.co/400x400/ddd/111?text=White+T-Shirt"
-  alt="White T-Shirt">
+  <img
+    src="https://placehold.co/400x400/ddd/111?text=White+T-Shirt"
+    alt="White T-Shirt"
+    onclick="viewProduct('White T-Shirt', 'white-tshirt', 450)"
+  >
 
-  <h3>Oversized White T-Shirt</h3>
+  <h3 onclick="viewProduct('White T-Shirt', 'white-tshirt', 450)">
+    Oversized White T-Shirt
+  </h3>
+
   <p>450 EGP</p>
 
   <button onclick="addToCart('White T-Shirt',450)">
@@ -164,6 +183,18 @@ footer {
 <script>
 let count = 0;
 let total = 0;
+
+function viewProduct(name, id, price) {
+  if (typeof fbq === "function") {
+    fbq('track', 'ViewContent', {
+      content_name: name,
+      content_type: 'product',
+      content_ids: [id],
+      value: price,
+      currency: 'EGP'
+    });
+  }
+}
 
 function addToCart(name, price) {
   count++;
@@ -201,34 +232,6 @@ function checkout() {
   alert("This is a practice checkout. No payment was made.");
 }
 </script>
-document.addEventListener("click", function(event) {
-    let element = event.target;
-  
 
-    while (element && element !== document.body) {
-        const productName = element.innerText || "";
-
-        if (productName.includes("Black Oversized T-Shirt")) {
-            fbq('track', 'ViewContent', {
-                content_name: 'Black Oversized T-Shirt',
-                content_type: 'product',
-                content_ids: ['black-tshirt']
-            });
-            return;
-        }
-
-        if (productName.includes("White Oversized T-Shirt")) {
-            fbq('track', 'ViewContent', {
-                content_name: 'White Oversized T-Shirt',
-                content_type: 'product',
-                content_ids: ['white-tshirt']
-            });
-            return;
-        }
-
-        element = element.parentElement;
-    }
-});
-</script>
 </body>
 </html>
