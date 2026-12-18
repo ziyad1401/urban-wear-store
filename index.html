@@ -177,7 +177,7 @@ footer {
 </section>
 
 <footer>
-  <p>Urban Wear © 2026</p>
+  <p>Urban Wear ©️ 2026</p>
 </footer>
 
 <script>
@@ -230,6 +230,14 @@ function checkout() {
   }
 
   alert("This is a practice checkout. No payment was made.");
+
+  // TRAINING ONLY - NOT A REAL PURCHASE
+  if (typeof fbq === "function") {
+    fbq('trackCustom', 'PracticePurchase', {
+      value: total,
+      currency: 'EGP'
+    });
+  }
 }
 </script>
 
